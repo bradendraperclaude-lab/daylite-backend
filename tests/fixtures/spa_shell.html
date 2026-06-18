@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Loading…</title>
+  <link rel="canonical" href="https://spa.example.com/app">
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <script src="/static/js/runtime.bundle.js"></script>
+  <script src="/static/js/vendors.bundle.js"></script>
+  <script>
+    // Inlined application bootstrap — a deliberately large script payload so the
+    // SPA-shell heuristic (thin body text, heavy JS) fires on this fixture.
+    window.__APP_STATE__ = {"user": null, "route": "/", "flags": {"beta": false}};
+    (function () {
+      var modules = {};
+      function define(name, deps, factory) { modules[name] = {deps: deps, factory: factory}; }
+      function require(name) {
+        var m = modules[name];
+        if (!m) throw new Error("module not found: " + name);
+        return m.factory.apply(null, m.deps.map(require));
+      }
+      define("app", [], function () {
+        var root = document.getElementById("root");
+        var lots_of_padding_to_simulate_a_real_bundle = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+        return { render: function () { root.textContent = "app booted"; return lots_of_padding_to_simulate_a_real_bundle.length; } };
+      });
+      require("app").render();
+    })();
+  </script>
+</body>
+</html>
